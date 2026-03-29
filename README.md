@@ -28,7 +28,7 @@ Apple Launchpad is a discovery web app built with React + Vite. Each time the us
 
 ## Demo GIF / Video Walkthrough
 
-GIF link: [Week-5-projec-4 walkthrough.gif](./Week-5-projec-4%20walkthrough.gif)
+![Week 5 Project 4 Walkthrough](./week-5-project-4-walkthrough.gif)
 
 ## Technologies Used
 
