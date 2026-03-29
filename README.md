@@ -1,6 +1,6 @@
 # Week 5 Project 4 - Apple Launchpad
 
-Submitted by: Your Name Here
+Submitted by: Mohammad Sultan
 
 ## Overview
 
@@ -28,9 +28,7 @@ Apple Launchpad is a discovery web app built with React + Vite. Each time the us
 
 ## Demo GIF / Video Walkthrough
 
-Add your ScreenToGif or Loom link here before submission.
-
-GIF link: [Add your GIF URL here](https://example.com)
+GIF link: [Week-5-projec-4 walkthrough.gif](./Week-5-projec-4%20walkthrough.gif)
 
 ## Technologies Used
 
