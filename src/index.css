@@ -1,3 +1,4 @@
+/* Global reset: predictable sizing and spacing across browsers. */
 * {
   margin: 0;
   padding: 0;
@@ -5,6 +6,7 @@
 }
 
 body {
+  /* Mentor tip: body owns page-level layout; component files should avoid global positioning. */
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   min-height: 100vh;
@@ -15,6 +17,7 @@ body {
 }
 
 #root {
+  /* Keep app width constrained for readability on large monitors. */
   width: 100%;
   max-width: 600px;
 }

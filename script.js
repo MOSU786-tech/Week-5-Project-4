@@ -1,3 +1,5 @@
+// Legacy file kept for reference from the earlier vanilla JS iteration.
+// Mentor tip: keep old prototypes until grading is done, but avoid editing them as active source.
 // ====== STATE ======
 let banList = []; // Array to store banned attribute values
 let currentCat = null; // Store current cat data

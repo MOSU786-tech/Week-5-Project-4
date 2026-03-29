@@ -1,3 +1,4 @@
+/* Mentor tip: keep component-scoped styles in App.css and global/reset styles in index.css. */
 .container {
   background: white;
   border-radius: 15px;
@@ -21,6 +22,7 @@ h1 {
 }
 
 /* Display Area */
+/* Groups image + attributes into one visual module. */
 .display-area {
   margin-bottom: 30px;
   background: #f8f9fa;
@@ -71,6 +73,7 @@ h1 {
   transition: all 0.3s ease;
 }
 
+/* Small horizontal movement helps communicate clickability without extra text. */
 .attribute:hover {
   background: #e8f0fe;
   transform: translateX(5px);
@@ -90,6 +93,7 @@ h1 {
 }
 
 /* Button */
+/* Primary call-to-action is full width to make the next action obvious. */
 .discover-btn {
   width: 100%;
   padding: 15px;
@@ -119,6 +123,7 @@ h1 {
 }
 
 /* Ban List */
+/* Warm warning palette intentionally contrasts with neutral content areas. */
 .ban-list-section {
   background: #fff3cd;
   border-radius: 10px;
@@ -161,6 +166,7 @@ h1 {
 }
 
 /* History */
+/* Mentor tip: cards use a fixed image height so the grid feels stable as content varies. */
 .history-section {
   margin-top: 30px;
   background: #eef2ff;
@@ -229,6 +235,7 @@ h1 {
 }
 
 /* Responsive */
+/* Mobile-first adjustment: collapse history to one column at narrow widths. */
 @media (max-width: 500px) {
   .container {
     padding: 20px;

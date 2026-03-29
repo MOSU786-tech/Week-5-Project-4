@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
+// Mentor tip: keep API endpoints in one constant so changes happen in one place.
 const TECH_API_URL = 'https://dummyjson.com/products?limit=200'
 
+// Escapes user/API text before inserting inside inline SVG markup.
 const escapeXml = (value = '') =>
   value
     .replace(/&/g, '&amp;')
@@ -11,6 +13,7 @@ const escapeXml = (value = '') =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
 
+// Builds a reliable fallback image so the UI still looks complete when image URLs fail.
 const makeProductPlaceholderImage = (name, line = 'Apple Product') => {
   const safeName = escapeXml(name)
   const safeLine = escapeXml(line)
@@ -31,6 +34,7 @@ const makeProductPlaceholderImage = (name, line = 'Apple Product') => {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`
 }
 
+// Normalizes product titles into a simpler line label for the fallback image subtitle.
 const getProductLineFromTitle = (title = '') => {
   const lower = title.toLowerCase()
 
@@ -47,11 +51,13 @@ const getProductLineFromTitle = (title = '') => {
   return 'Other'
 }
 
+// Mentor tip: always centralize image-selection logic to avoid repeated null checks in JSX.
 const getProductImage = (product) => {
   return product?.images?.[0] || product?.thumbnail || null
 }
 
 export default function App() {
+  // State is intentionally split by concern (filtering, current result, UI status, history).
   const [banList, setBanList] = useState([])
   const [currentItem, setCurrentItem] = useState(null)
   const [history, setHistory] = useState([])
@@ -59,6 +65,7 @@ export default function App() {
   const [error, setError] = useState('')
   const [lastShownId, setLastShownId] = useState(null)
 
+  // Keeps attribute shape consistent for both current card and history snapshots.
   const getProductAttributes = (product) => {
     const title = product?.title || 'Unknown'
     const brand = product?.brand || 'Unknown'
@@ -71,6 +78,7 @@ export default function App() {
     }
   }
 
+  // Case-insensitive matching makes bans more resilient to API capitalization differences.
   const isItemBanned = (product) => {
     const attrs = getProductAttributes(product)
     const values = [attrs.title, attrs.brand, attrs.category]
@@ -79,6 +87,7 @@ export default function App() {
     )
   }
 
+  // Fetches and pre-filters the API payload so the UI only deals with valid Apple candidates.
   const loadProducts = async () => {
     const response = await fetch(TECH_API_URL)
     if (!response.ok) {
@@ -101,6 +110,8 @@ export default function App() {
     return apiAppleProducts
   }
 
+  // Retries random selection to avoid banned items and immediate duplicates.
+  // Mentor tip: bounded retries prevent infinite loops when filters become too strict.
   const getItemWithRetry = async (productPool, retries = 0) => {
     const MAX_RETRIES = 20
     const randomIndex = Math.floor(Math.random() * productPool.length)
@@ -123,6 +134,7 @@ export default function App() {
     return product
   }
 
+  // Orchestrates one full discovery cycle: fetch, filter, display, and append history.
   const handleDiscover = async () => {
     try {
       setLoading(true)
@@ -142,6 +154,7 @@ export default function App() {
         brand: attrs.brand,
         category: attrs.category,
         image: getProductImage(item),
+        // Preserve a second URL so history cards can still recover from image load failures.
         backupImage: item?.thumbnail || item?.images?.[0] || null,
       }
 
@@ -156,10 +169,12 @@ export default function App() {
     }
   }
 
+  // Initial discovery gives first-time visitors content immediately after load.
   useEffect(() => {
     handleDiscover()
   }, [])
 
+  // Toggle keeps add/remove behavior in one place for both attribute clicks and ban chips.
   const toggleBan = (value) => {
     if (!value) {
       return
@@ -172,10 +187,11 @@ export default function App() {
     )
   }
 
+  // Derived values are computed once per render so JSX stays readable.
   const attributes = currentItem ? getProductAttributes(currentItem) : null
   const imageUrl = currentItem
     ? getProductImage(currentItem)
-    : makeProductPlaceholderImage('Apple Product', 'Apple Product')
+    : makeProductPlaceholderImage('Apple Product', getProductLineFromTitle('Apple Product'))
 
   return (
     <div className="container">
@@ -213,6 +229,7 @@ export default function App() {
         <div className="attributes-container">
           <h3>Apple Product Details</h3>
           <div className="attributes-list">
+            {/* Render priority: error -> loading -> valid item -> empty fallback. */}
             {error ? (
               <p>{error}</p>
             ) : loading ? (
@@ -256,6 +273,7 @@ export default function App() {
         onClick={handleDiscover}
         disabled={loading}
       >
+        {/* Visible loading text prevents repeated clicks while async request is in-flight. */}
         {loading ? '⏳ Loading...' : '🔀 Discover'}
       </button>
 
@@ -308,7 +326,7 @@ export default function App() {
 
                     event.currentTarget.src = makeProductPlaceholderImage(
                       entry.title,
-                      entry.brand || 'Apple'
+                      getProductLineFromTitle(entry.title)
                     )
                   }}
                 />
